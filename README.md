@@ -1,5 +1,7 @@
 # IE104_ViVu_Nhom18
 
+**[Mở ViVu và đặt vé thử](https://vivu-ie104-nhom18.vercel.app/)**
+
 ViVu là đồ án mô phỏng đặt vé xe liên tỉnh. Tuyến, chuyến và thanh toán dùng dữ liệu minh họa.
 
 ## Khởi động

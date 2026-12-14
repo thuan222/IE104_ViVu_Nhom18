@@ -1,6 +1,6 @@
 # IE104_ViVu_Nhom18
 
-ViVu là website đặt vé xe liên tỉnh.
+ViVu là đồ án mô phỏng đặt vé xe liên tỉnh. Tuyến, chuyến và thanh toán dùng dữ liệu minh họa.
 
 ## Khởi động
 Clone hoặc tải mã nguồn từ GitHub, sau đó mở CHAY-WEB.bat ở thư mục gốc. Máy cần Python 3.10 trở lên. Truy cập http://localhost:8000 và giữ cửa sổ máy chủ đang chạy.
@@ -8,7 +8,7 @@ Có thể chạy: python -X utf8 server.py --open-browser
 Nếu cổng 8000 bận: python -X utf8 server.py --port 8001 --open-browser
 Website không cần Node.js hoặc thư viện Python bổ sung để chạy.
 
-## Tài khoản khởi tạo
+## Tài khoản khởi tạo khi chạy cục bộ
 - Quản trị: admin@vivu.vn / Admin@123
 - Khách hàng: khach@vivu.vn / Khach@123
 Khách có thể đăng ký tài khoản riêng. Đổi mật khẩu tại Tài khoản hoặc Cài đặt > Bảo mật tài khoản. Thông tin mẫu không được hiển thị trên giao diện đăng nhập.
@@ -32,7 +32,7 @@ SQLite nằm tại data/vivu.db. Gói gửi bạn bè không chứa cơ sở d�
 python -X utf8 test_api.py : 52 kiểm thử API
 node test_filters.cjs : 16
 node test_preferences.cjs : 17
-node test_navigation.cjs : 4
+node test_navigation.cjs : 5
 node test_booking_tools.cjs : 18
 node test_print.cjs : 3
 Tổng cộng 127 kiểm thử tự động. Kết quả và kiểm tra trình duyệt ở docs/test-*.txt. Node.js chỉ cần khi chạy các kiểm thử JavaScript.
@@ -44,3 +44,9 @@ Báo cáo Word gốc nằm trong gói nộp của nhóm. Nguồn ảnh được 
 GitHub lưu mã nguồn; ứng dụng Python cần máy chủ hỗ trợ Python để chạy qua Internet. Khi gửi bạn bè, gửi cả gói ZIP, giải nén toàn bộ rồi mở CHAY-WEB.bat.
 
 Kiểm tra trạng thái chờ: node test_loading.cjs (16 tình huống, không làm chậm phản hồi dữ liệu).
+
+## Triển khai Railway
+
+Tạo một dịch vụ từ nhánh `main` của repo, gắn một Volume tại `/data`, rồi tạo tên miền HTTPS trong **Settings → Networking**. Railway chạy `hosting.py` theo Dockerfile và dùng `/api/meta` để kiểm tra dịch vụ sẵn sàng. SQLite được tạo trên Volume đã gắn để lưu vé qua các lần triển khai.
+
+Người dùng đăng ký tài khoản trên web. Bản hosting tắt hai tài khoản mẫu. Nếu cần trang quản trị, đặt `VIVU_ADMIN_EMAIL` và `VIVU_ADMIN_PASSWORD` (ít nhất 16 ký tự) trong biến bí mật của dịch vụ trước khi khởi động. Lần khởi động đầu tiên tạo tài khoản với địa chỉ đó. Các lần khởi động sau giữ nguyên mật khẩu đã đặt. Sau khi tài khoản được tạo, có thể gỡ hai biến khỏi hosting.

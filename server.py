@@ -8,6 +8,16 @@ from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 ROOT=Path(__file__).resolve().parent
 DB=Path(os.environ.get('VIVU_DB',str(ROOT/'data'/'vivu.db')))
+DEMO_ACCOUNTS=(
+ ('Quản trị ViVu','admin@vivu.vn','Admin@123','admin'),
+ ('Khách hàng ViVu','khach@vivu.vn','Khach@123','customer'),
+)
+DEMO_EMAILS={account[1] for account in DEMO_ACCOUNTS}
+SECURITY_HEADERS=(
+ ('X-Content-Type-Options','nosniff'),
+ ('Referrer-Policy','same-origin'),
+ ('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"),
+)
 CITIES=['TP. Hồ Chí Minh','Đà Lạt','Nha Trang','Vũng Tàu','Cần Thơ','Đà Nẵng','Hà Nội','Huế','Phan Thiết','Quy Nhơn','Buôn Ma Thuột','Pleiku','Kon Tum','Đồng Hới','Vinh','Thanh Hóa','Ninh Bình','Hải Phòng','Hạ Long','Sa Pa','Hà Giang','Lạng Sơn','Châu Đốc','Rạch Giá','Cà Mau','Bạc Liêu']
 CITIES=list(dict.fromkeys(CITIES))
 SCHEDULE_DAYS=91
@@ -59,7 +69,11 @@ def connect():
  finally:
   c.close()
 def password(p,s): return hashlib.pbkdf2_hmac('sha256',p.encode(),s.encode(),180000).hex()
-def init():
+def init(*,hosted=False,admin_email='',admin_password=''):
+ if hosted and (admin_email or admin_password):
+  if (not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',admin_email) or len(admin_email)>254
+      or admin_email in DEMO_EMAILS or not 16<=len(admin_password)<=128):
+   raise ValueError('Set a distinct admin email and a password of at least 16 characters.')
  DB.parent.mkdir(parents=True,exist_ok=True)
  with connect() as c:
   c.executescript('''
@@ -75,29 +89,40 @@ def init():
   columns={r['name'] for r in c.execute('PRAGMA table_info(bookings)')}
   for col,kind in [('payment_status',"TEXT DEFAULT 'unpaid'"),('payment_submitted_at','TEXT'),('paid_at','TEXT'),('paid_by','INTEGER REFERENCES users(id)'),('refunded_at','TEXT')]:
    if col not in columns: c.execute(f'ALTER TABLE bookings ADD COLUMN {col} {kind}')
-  for name,email,pw,role in [('Quản trị ViVu','admin@vivu.vn','Admin@123','admin'),('Khách hàng ViVu','khach@vivu.vn','Khach@123','customer')]:
-   if not c.execute('SELECT id FROM users WHERE email=?',(email,)).fetchone():
-    salt=secrets.token_hex(16); c.execute('INSERT INTO users(name,email,phone,salt,password,role) VALUES(?,?,?,?,?,?)',(name,email,'0901234567',salt,password(pw,salt),role))
-  # Migrate only the untouched demo account, never a customer's registered name.
-  c.execute("UPDATE users SET name='Khách hàng ViVu' WHERE email='khach@vivu.vn' AND name IN ('Nguyễn Quang Thuận','Khách trải nghiệm')")
+  if hosted:
+   if admin_email:
+    existing_admin=c.execute('SELECT role FROM users WHERE email=?',(admin_email,)).fetchone()
+    if existing_admin and existing_admin['role']!='admin':
+     raise ValueError('The configured admin email already belongs to a customer.')
+    if not existing_admin:
+     salt=secrets.token_hex(16)
+     c.execute('INSERT INTO users(name,email,salt,password,role) VALUES(?,?,?,?,?)',('Quản trị ViVu',admin_email,salt,password(admin_password,salt),'admin'))
+  else:
+   for name,email,pw,role in DEMO_ACCOUNTS:
+    if not c.execute('SELECT id FROM users WHERE email=?',(email,)).fetchone():
+     salt=secrets.token_hex(16); c.execute('INSERT INTO users(name,email,phone,salt,password,role) VALUES(?,?,?,?,?,?)',(name,email,'0901234567',salt,password(pw,salt),role))
+   # Migrate only the untouched demo account, never a customer's registered name.
+   c.execute("UPDATE users SET name='Khách hàng ViVu' WHERE email='khach@vivu.vn' AND name IN ('Nguyễn Quang Thuận','Khách trải nghiệm')")
   c.execute('CREATE INDEX IF NOT EXISTS idx_trips_route_departure ON trips(origin,destination,departure)')
   c.execute('CREATE INDEX IF NOT EXISTS idx_trips_departure ON trips(departure)')
   c.execute('CREATE INDEX IF NOT EXISTS idx_bookings_user ON bookings(user_id)')
   c.execute('CREATE INDEX IF NOT EXISTS idx_legs_booking ON legs(booking_id)')
   c.execute('CREATE INDEX IF NOT EXISTS idx_seats_booking ON seats(booking_id)')
-  start=datetime.now().date()
-  existing={(t[0],t[1],t[2]) for t in c.execute('SELECT origin,destination,departure FROM trips WHERE departure>=?',(str(start),))}
-  pending=[]
-  for days in range(SCHEDULE_DAYS):
-   day=start+timedelta(days=days)
-   for origin,dest,hours,base in ROUTES:
-    for a,b in [(origin,dest),(dest,origin)]:
-     for clock,op,kind,extra in DAILY_SCHEDULES:
-      departure=datetime.fromisoformat(str(day)+'T'+clock)
-      dep=departure.isoformat(timespec='minutes')
-      if (a,b,dep) not in existing:
-       pending.append((a,b,dep,(departure+timedelta(hours=hours)).isoformat(timespec='minutes'),op,kind,base+extra,24 if '24' in kind else 36))
-  c.executemany('INSERT INTO trips(origin,destination,departure,arrival,operator,bus_type,price,capacity) VALUES(?,?,?,?,?,?,?,?)',pending)
+  seed_schedule(c,datetime.now().date())
+
+def seed_schedule(c,start):
+ existing={(t[0],t[1],t[2]) for t in c.execute('SELECT origin,destination,departure FROM trips WHERE departure>=?',(str(start),))}
+ pending=[]
+ for days in range(SCHEDULE_DAYS):
+  day=start+timedelta(days=days)
+  for origin,dest,hours,base in ROUTES:
+   for a,b in [(origin,dest),(dest,origin)]:
+    for clock,op,kind,extra in DAILY_SCHEDULES:
+     departure=datetime.fromisoformat(str(day)+'T'+clock)
+     dep=departure.isoformat(timespec='minutes')
+     if (a,b,dep) not in existing:
+      pending.append((a,b,dep,(departure+timedelta(hours=hours)).isoformat(timespec='minutes'),op,kind,base+extra,24 if '24' in kind else 36))
+ c.executemany('INSERT INTO trips(origin,destination,departure,arrival,operator,bus_type,price,capacity) VALUES(?,?,?,?,?,?,?,?)',pending)
 
 def tripdict(c,t):
  d=dict(t); d['occupied']=[x[0] for x in c.execute('SELECT seat FROM seats WHERE trip_id=?',(t['id'],))]; d['available']=t['capacity']-len(d['occupied']); return d
@@ -108,39 +133,29 @@ def details(c,b):
  return d
 class APIError(Exception):
  def __init__(self,msg,status=400): self.msg=msg; self.status=status
-class Handler(SimpleHTTPRequestHandler):
- def __init__(self,*a,**kw): super().__init__(*a,directory=str(ROOT/'public'),**kw)
- def log_message(self,fmt,*args): pass
- def list_directory(self,path):
-  self.send_error(404, 'Not found')
- def end_headers(self):
-  self.send_header('X-Content-Type-Options','nosniff')
-  self.send_header('Referrer-Policy','same-origin')
-  self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
-  if not self.path.startswith('/api/'): self.send_header('Cache-Control','no-cache')
-  super().end_headers()
+class BookingAPI:
+ def __init__(self,headers,body,*,hosted=False):
+  self.headers=headers
+  self.body=body
+  self.hosted=hosted
+  self._db=None
  def reply(self,data,status=200):
-  connection=getattr(self,'_db',None)
-  if status<400 and connection is not None and connection.in_transaction: connection.commit()
-  payload=json.dumps(data,ensure_ascii=False).encode(); self.send_response(status); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Cache-Control','no-store'); self.send_header('X-Content-Type-Options','nosniff'); self.send_header('Content-Length',str(len(payload))); self.end_headers(); self.wfile.write(payload)
+  if status<400 and self._db is not None and self._db.in_transaction: self._db.commit()
+  return status,json.dumps(data,ensure_ascii=False).encode()
  def user(self,c,required=True,admin=False):
   token=self.headers.get('Authorization','').removeprefix('Bearer ')
   u=c.execute('SELECT u.id,u.name,u.email,u.phone,u.role FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token=? AND s.expires>?',(token,datetime.now().isoformat())).fetchone()
+  if u and self.hosted and u['email'] in DEMO_EMAILS: u=None
   if required and not u: raise APIError('Vui lòng đăng nhập để tiếp tục.',401)
   if admin and (not u or u['role']!='admin'): raise APIError('Bạn không có quyền quản trị.',403)
   return dict(u) if u else None
- def do_GET(self):
-  if not self.path.startswith('/api/'): return super().do_GET()
-  self.api('GET')
- def do_POST(self): self.api('POST')
- def do_PATCH(self): self.api('PATCH')
- def api(self,method):
+ def dispatch(self,method,request_target):
   try:
-   url=urlparse(self.path); path=url.path; q={k:v[0] for k,v in parse_qs(url.query).items()}; data={}
+   url=urlparse(request_target); path=url.path; q={k:v[0] for k,v in parse_qs(url.query).items()}; data={}
    if method!='GET':
     n=int(self.headers.get('Content-Length','0'))
     if n<0 or n>20000: raise APIError('Dung lượng yêu cầu không hợp lệ.',413)
-    data=json.loads(self.rfile.read(n) or '{}')
+    data=json.loads(self.body.read(n) or '{}')
     if not isinstance(data,dict): raise APIError('Dữ liệu gửi lên phải là một đối tượng JSON.')
    allowed={'/api/meta':['GET'],'/api/me':['GET'],'/api/login':['POST'],'/api/register':['POST'],'/api/logout':['POST'],'/api/profile':['PATCH'],'/api/password':['POST'],'/api/trips':['GET'],'/api/bookings':['GET','POST'],'/api/lookup':['POST'],'/api/admin/dashboard':['GET'],'/api/admin/trips':['POST']}
    expected=allowed.get(path)
@@ -157,6 +172,9 @@ class Handler(SimpleHTTPRequestHandler):
     if path in ['/api/login','/api/register'] and method=='POST':
      email=str(data.get('email','')).strip().lower(); pw=str(data.get('password',''))
      if len(email)>254 or len(pw)>128: raise APIError('Email hoặc mật khẩu vượt quá độ dài cho phép.')
+     if self.hosted and email in DEMO_EMAILS:
+      if path=='/api/login': raise APIError('Email hoặc mật khẩu chưa đúng.',401)
+      raise APIError('Vui lòng dùng địa chỉ email khác để đăng ký.')
      if path.endswith('register'):
       name=str(data.get('name','')).strip(); phone=str(data.get('phone','')).strip()
       if not 2<=len(name)<=100 or len(email)>254 or not 8<=len(pw)<=128 or not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',email) or len(pw)<8 or not re.fullmatch(r'0\d{9}',phone): raise APIError('Nhập họ tên, email hợp lệ, số điện thoại 10 số và mật khẩu từ 8 ký tự.')
@@ -294,13 +312,37 @@ class Handler(SimpleHTTPRequestHandler):
       except (ValueError,TypeError): raise APIError('Giá hoặc trạng thái không hợp lệ.')
       c.execute('UPDATE trips SET price=?,active=? WHERE id=?',(price,active,tid)); return self.reply({'ok':True})
     raise APIError('Không tìm thấy chức năng.',404)
-  except APIError as e: self.reply({'error':e.msg},e.status)
-  except (ValueError,TypeError,KeyError,AttributeError,json.JSONDecodeError,UnicodeDecodeError): self.reply({'error':'Dữ liệu gửi lên không hợp lệ.'},400)
+  except APIError as e: return self.reply({'error':e.msg},e.status)
+  except (ValueError,TypeError,KeyError,AttributeError,json.JSONDecodeError,UnicodeDecodeError): return self.reply({'error':'Dữ liệu gửi lên không hợp lệ.'},400)
   except sqlite3.OperationalError as e:
    if 'locked' in str(e).lower(): return self.reply({'error':'Hệ thống đang xử lý đặt vé. Vui lòng thử lại.'},503)
-   print(type(e).__name__,str(e)); self.reply({'error':'Không thể xử lý yêu cầu. Vui lòng thử lại.'},500)
+   print(type(e).__name__,str(e)); return self.reply({'error':'Không thể xử lý yêu cầu. Vui lòng thử lại.'},500)
   except Exception as e:
-   print(type(e).__name__,str(e)); self.reply({'error':'Không thể xử lý yêu cầu. Vui lòng thử lại.'},500)
+   print(type(e).__name__,str(e)); return self.reply({'error':'Không thể xử lý yêu cầu. Vui lòng thử lại.'},500)
+
+class Handler(SimpleHTTPRequestHandler):
+ def __init__(self,*a,**kw): super().__init__(*a,directory=str(ROOT/'public'),**kw)
+ def log_message(self,fmt,*args): pass
+ def list_directory(self,path):
+  self.send_error(404, 'Not found')
+ def end_headers(self):
+  for name,value in SECURITY_HEADERS: self.send_header(name,value)
+  if not self.path.startswith('/api/'): self.send_header('Cache-Control','no-cache')
+  super().end_headers()
+ def do_GET(self):
+  if not self.path.startswith('/api/'): return super().do_GET()
+  self.api('GET')
+ def do_POST(self): self.api('POST')
+ def do_PATCH(self): self.api('PATCH')
+ def api(self,method):
+  status,payload=BookingAPI(self.headers,self.rfile).dispatch(method,self.path)
+  self.send_response(status)
+  self.send_header('Content-Type','application/json; charset=utf-8')
+  self.send_header('Cache-Control','no-store')
+  self.send_header('Content-Length',str(len(payload)))
+  self.end_headers()
+  self.wfile.write(payload)
+
 if __name__=='__main__':
  parser=argparse.ArgumentParser(); parser.add_argument('--port',type=int,default=8000); parser.add_argument('--open-browser',action='store_true'); args=parser.parse_args()
  init()

@@ -1,6 +1,6 @@
 # IE104_ViVu_Nhom18
 
-**[Mở ViVu và đặt vé thử](https://vivu-ie104-nhom18.vercel.app/)**
+## [Mở ViVu trên Vercel để đặt vé thử](https://vivu-ie104-nhom18.vercel.app/)
 
 ### Cách đặt vé thử
 

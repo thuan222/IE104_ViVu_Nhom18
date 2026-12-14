@@ -50,3 +50,9 @@ Kiểm tra trạng thái chờ: node test_loading.cjs (16 tình huống, không 
 Tạo một dịch vụ từ nhánh `main` của repo, gắn một Volume tại `/data`, rồi tạo tên miền HTTPS trong **Settings → Networking**. Railway chạy `hosting.py` theo Dockerfile và dùng `/api/meta` để kiểm tra dịch vụ sẵn sàng. SQLite được tạo trên Volume đã gắn để lưu vé qua các lần triển khai.
 
 Người dùng đăng ký tài khoản trên web. Bản hosting tắt hai tài khoản mẫu. Nếu cần trang quản trị, đặt `VIVU_ADMIN_EMAIL` và `VIVU_ADMIN_PASSWORD` (ít nhất 16 ký tự) trong biến bí mật của dịch vụ trước khi khởi động. Lần khởi động đầu tiên tạo tài khoản với địa chỉ đó. Các lần khởi động sau giữ nguyên mật khẩu đã đặt. Sau khi tài khoản được tạo, có thể gỡ hai biến khỏi hosting.
+
+## Triển khai Vercel
+
+Import repo và chọn **Flask** trong Vercel. Trong **Storage**, kết nối một cơ sở dữ liệu **Neon Postgres** cho môi trường **Production**. Chọn vùng Singapore nếu có. Bản deploy đọc `DATABASE_URL` hoặc `POSTGRES_URL` do tích hợp cung cấp. Nếu kết nối sau lần deploy đầu tiên, hãy triển khai lại để nạp biến môi trường.
+
+Mở `/api/meta` để kiểm tra kết nối và khởi tạo lịch chuyến. Người dùng đăng ký và đặt vé mô phỏng qua tên miền `vercel.app`. Bản Vercel dùng PostgreSQL, tắt các tài khoản mẫu và hỗ trợ tạo quản trị viên bằng hai biến bí mật như trên.

@@ -1,7 +1,6 @@
 """Run the ViVu booking API and public assets with a WSGI server."""
 
 import os
-from datetime import datetime
 from http import HTTPStatus
 from pathlib import Path
 from threading import Lock
@@ -29,7 +28,7 @@ def database_path():
 
 def create_application():
     server.DB = database_path()
-    schedule_day = datetime.now().date()
+    schedule_day = server.vietnam_now().date()
     server.init(
         hosted=True,
         admin_email=os.environ.get("VIVU_ADMIN_EMAIL", "").strip().lower(),
@@ -45,7 +44,7 @@ def create_application():
             return [b"Not found"]
 
         if path in ("/api/meta", "/api/trips"):
-            today = datetime.now().date()
+            today = server.vietnam_now().date()
             if today != schedule_day:
                 with schedule_lock:
                     if today != schedule_day:

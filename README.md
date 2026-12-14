@@ -2,6 +2,13 @@
 
 **[Mở ViVu và đặt vé thử](https://vivu-ie104-nhom18.vercel.app/)**
 
+### Cách đặt vé thử
+
+1. Chọn **Đăng nhập → Đăng ký ngay**, nhập họ tên, số điện thoại, email và mật khẩu, rồi bấm **Tạo tài khoản**.
+2. Chọn điểm đi, điểm đến, ngày khởi hành và số khách. Bấm **Tìm chuyến xe**, rồi bấm **Chọn chuyến**.
+3. Chọn ghế còn trống và điểm đón, sau đó bấm **Thông tin hành khách**.
+4. Kiểm tra thông tin, chọn **Thanh toán tại nhà xe** cho vé thử, tích ô đồng ý điều khoản và bấm **Xác nhận đặt vé**. Mã vé sẽ hiện ở màn hình **Đặt vé thành công!**
+
 ViVu là đồ án mô phỏng đặt vé xe liên tỉnh. Tuyến, chuyến và thanh toán dùng dữ liệu minh họa.
 
 ## Khởi động

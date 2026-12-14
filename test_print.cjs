@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const src=fs.readFileSync(__dirname+'/public/app.js','utf8');const code=src.slice(src.indexOf('function ticket(b)'),src.indexOf('function success()'));
+const button={dataset:{print:'2'}},area={innerHTML:''};let printHtml='';const state={user:null};const ctx={state,document:{getElementById:()=>area},window:{print:()=>printHtml=area.innerHTML},$$:selector=>selector==='[data-print]'?[button]:[],esc:s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money:n=>n+'đ',time:s=>s.slice(11,16),date:s=>s.slice(0,10),paymentLabel:()=> 'Chưa thanh toán',transferPanel:()=>''};vm.createContext(ctx);vm.runInContext(code,ctx);
+const row=(id,name)=>({id,code:'VV0000000'+id,status:'confirmed',payment:'cash',name,phone:'0901234567',total:100000,legs:[{trip:{origin:'Hà Nội',destination:'Sa Pa',departure:'2030-01-01T10:00',operator:'ViVu'},seats:['A01'],pickup:'Bến xe Hà Nội',dropoff:'Bến xe Sa Pa'}]});
+ctx.bindTickets([row(1,'Khách khác'),row(2,'Nguyễn <An>')]);button.onclick();
+assert(printHtml.includes('VV00000002')&&!printHtml.includes('VV00000001'));console.log('PASS Print contains only the selected ticket');
+assert(printHtml.includes('Nguyễn &lt;An&gt;'));console.log('PASS Passenger names remain escaped in print');
+assert.equal(area.innerHTML,'');console.log('PASS Print region is cleared after printing');
+console.log('3 print checks passed');

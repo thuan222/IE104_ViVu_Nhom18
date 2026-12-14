@@ -1,0 +1,18 @@
+PASS Default follows a light device
+PASS Default follows a dark device
+PASS Explicit light overrides a dark device
+PASS Explicit dark survives reload
+PASS System theme reacts to device changes
+PASS Motion is enabled without reduced-motion
+PASS User can disable motion and persist it
+PASS Reduced-motion takes precedence
+PASS Device motion changes are applied
+PASS Corrupted preferences recover safely
+PASS Blocked storage still permits settings
+PASS Other tabs receive updated settings
+PASS Invalid values fall back to supported options
+PASS Getting preferences cannot mutate saved state
+PASS Payment defaults to cash
+PASS Preferred online payment persists
+PASS Invalid payment never reaches checkout
+17 preference checks passed

@@ -1,0 +1,11 @@
+ĐÁNH GIÁ VIVU NGÀY 07/12/2026
+Phạm vi: đồ án IE104, kiểm tra cục bộ.
+Giao diện và tính nhất quán: 1,8/2
+Chức năng khách hàng: 1,8/2
+Máy chủ và tính toàn vẹn dữ liệu: 1,7/2
+Kiểm thử và báo cáo: 1,8/2
+Mức hoàn thiện vận hành: 1,7/2
+Tổng: 8,8/10 (đánh giá chủ quan dựa trên các tiêu chí trên).
+Bằng chứng: 127/127 kiểm thử tự động; luồng trình duyệt một chiều, khứ hồi, online, xác nhận tiền, hủy/hoàn tiền, hồ sơ, Cài đặt, phân trang; kiểm tra 320/390 pixel.
+Điểm còn thiếu để vận hành thương mại: kết nối lịch nhà xe thật, đối soát ngân hàng tự động, xác minh/khôi phục tài khoản qua email/SMS, kiểm thử tải và đa trình duyệt.
+Không phát hiện lỗi trong phạm vi các kiểm thử đã chạy; kết quả không khẳng định phần mềm không thể có lỗi ở mọi tình huống.

@@ -1,0 +1,18 @@
+PASS Static pages open without loading
+PASS Static navigation releases earlier loading without a forced wait
+PASS Instant actions without a request never show loading
+PASS Fast requests do not flash loading
+PASS Navigation shows immediately and stays at least two seconds
+PASS Long task hands off to navigation without an extra two-second delay
+PASS Slow task waits two seconds from actual appearance
+PASS Nested requests share one dialog and wait for all work
+PASS Old navigation completion cannot close latest navigation
+PASS Old requests do not hold the new page loading
+PASS New work during fade reuses the same layer without blinking
+PASS Ending a request twice is safe
+PASS Escape cannot dismiss pending work
+PASS Loading starts no timers that execute data processing
+14 loading checks passed
+PASS API responses settle immediately while visual loading completes safely
+PASS API errors settle immediately while visual loading completes safely
+16 total loading checks passed

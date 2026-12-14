@@ -1,0 +1,19 @@
+PASS Accent insensitive search
+PASS Next day crosses month
+PASS Previous day crosses year
+PASS Leap year supported
+PASS Invalid date is safe
+PASS No fabricated recent searches
+PASS Recent route persisted
+PASS Duplicate route moved to front
+PASS Recent list capped at five
+PASS Malformed local storage recovers
+PASS Same origin and destination rejected
+PASS Invalid records removed
+PASS Upcoming booking classified
+PASS Completed booking classified
+PASS Cancelled has precedence
+PASS Ticket destination searchable without accents
+PASS Ticket code searchable ignoring case
+PASS Other operators excluded
+18 booking interface checks passed

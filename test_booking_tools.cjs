@@ -1,0 +1,22 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');let saved=null;const ctx={window:{},localStorage:{getItem:()=>saved,setItem:(k,v)=>saved=v}};vm.runInNewContext(fs.readFileSync(__dirname+'/public/booking-tools.js','utf8'),ctx);const t=ctx.window.ViVuBookingTools;let count=0;function check(name,fn){fn();count++;console.log('PASS '+name)}
+check('Accent insensitive search',()=>assert.equal(t.normalize('Đà Nẵng'),'da nang'));
+check('Next day crosses month',()=>assert.equal(t.dayShift('2026-12-31',1),'2027-01-01'));
+check('Previous day crosses year',()=>assert.equal(t.dayShift('2027-01-01',-1),'2026-12-31'));
+check('Leap year supported',()=>assert.equal(t.dayShift('2028-02-28',1),'2028-02-29'));
+check('Invalid date is safe',()=>assert.equal(t.dayShift('invalid',1),''));
+check('No fabricated recent searches',()=>assert.equal(t.recent().length,0));
+check('Recent route persisted',()=>{t.remember('Hà Nội','Sa Pa');assert.equal(t.recent()[0].destination,'Sa Pa')});
+check('Duplicate route moved to front',()=>{t.remember('Đà Nẵng','Huế');t.remember('Hà Nội','Sa Pa');assert.equal(t.recent().length,2);assert.equal(t.recent()[0].origin,'Hà Nội')});
+check('Recent list capped at five',()=>{for(let i=0;i<9;i++)t.remember('A'+i,'B'+i);assert.equal(t.recent().length,5)});
+check('Malformed local storage recovers',()=>{saved='{broken';assert.equal(t.recent().length,0)});
+check('Same origin and destination rejected',()=>assert.equal(t.cleanHistory([{origin:'A',destination:'A'}]).length,0));
+check('Invalid records removed',()=>assert.equal(t.cleanHistory([null,{}, {origin:12,destination:'B'}]).length,0));
+const b={code:'VV12345678',name:'Nguyễn An',status:'confirmed',legs:[{trip:{origin:'Hà Nội',destination:'Đà Nẵng',operator:'ViVu Express',arrival:'2030-01-01T10:00'}}]};
+check('Upcoming booking classified',()=>assert.equal(t.ticketGroup(b,new Date('2029-01-01').getTime()),'upcoming'));
+check('Completed booking classified',()=>assert.equal(t.ticketGroup(b,new Date('2031-01-01').getTime()),'completed'));
+check('Cancelled has precedence',()=>assert.equal(t.ticketGroup({...b,status:'cancelled'},new Date('2031-01-01').getTime()),'cancelled'));
+check('Ticket destination searchable without accents',()=>assert.equal(t.matches(b,'da nang'),true));
+check('Ticket code searchable ignoring case',()=>assert.equal(t.matches(b,'vv1234'),true));
+check('Other operators excluded',()=>assert.equal(t.matches(b,'khong co'),false));
+console.log(count+' booking interface checks passed');

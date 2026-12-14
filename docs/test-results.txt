@@ -1,0 +1,57 @@
+test_01_search_and_login (__main__.BookingTests.test_01_search_and_login) ... ok
+test_02_register_unique (__main__.BookingTests.test_02_register_unique) ... ok
+test_03_unauthorized (__main__.BookingTests.test_03_unauthorized) ... ok
+test_04_permissions (__main__.BookingTests.test_04_permissions) ... ok
+test_05_price_server_and_discount (__main__.BookingTests.test_05_price_server_and_discount) ... ok
+test_06_seat_collision (__main__.BookingTests.test_06_seat_collision) ... ok
+test_07_invalid_seat (__main__.BookingTests.test_07_invalid_seat) ... ok
+test_08_seat_count (__main__.BookingTests.test_08_seat_count) ... ok
+test_09_invalid_contact (__main__.BookingTests.test_09_invalid_contact) ... ok
+test_10_invalid_promo (__main__.BookingTests.test_10_invalid_promo) ... ok
+test_11_roundtrip (__main__.BookingTests.test_11_roundtrip) ... ok
+test_12_wrong_return_rolls_back (__main__.BookingTests.test_12_wrong_return_rolls_back) ... ok
+test_13_lookup (__main__.BookingTests.test_13_lookup) ... ok
+test_14_cancel_and_rebook (__main__.BookingTests.test_14_cancel_and_rebook) ... ok
+test_15_cancel_cutoff (__main__.BookingTests.test_15_cancel_cutoff) ... ok
+test_16_concurrent_booking (__main__.BookingTests.test_16_concurrent_booking) ... ok
+test_17_admin_add_edit_hide (__main__.BookingTests.test_17_admin_add_edit_hide) ... ok
+test_18_admin_protect_booked_trip (__main__.BookingTests.test_18_admin_protect_booked_trip) ... ok
+test_19_ownership (__main__.BookingTests.test_19_ownership) ... ok
+test_20_profile_and_logout (__main__.BookingTests.test_20_profile_and_logout) ... ok
+test_21_expanded_schedules (__main__.BookingTests.test_21_expanded_schedules) ... ok
+test_22_customer_registered_names (__main__.BookingTests.test_22_customer_registered_names) ... ok
+test_23_seed_restart_preserves_data (__main__.BookingTests.test_23_seed_restart_preserves_data) ... ok
+test_24_reject_unknown_payment (__main__.BookingTests.test_24_reject_unknown_payment) ... ok
+test_25_json_requires_object (__main__.BookingTests.test_25_json_requires_object) ... ok
+test_26_malformed_legs_and_seats (__main__.BookingTests.test_26_malformed_legs_and_seats) ... ok
+test_27_idempotent_booking (__main__.BookingTests.test_27_idempotent_booking) ... ok
+test_28_concurrent_same_request (__main__.BookingTests.test_28_concurrent_same_request) ... ok
+test_29_search_validation (__main__.BookingTests.test_29_search_validation) ... ok
+test_30_method_validation (__main__.BookingTests.test_30_method_validation) ... ok
+test_31_hidden_trip_unavailable (__main__.BookingTests.test_31_hidden_trip_unavailable) ... ok
+test_32_discount_rounding (__main__.BookingTests.test_32_discount_rounding) ... ok
+test_33_public_lookup_hides_contact_email (__main__.BookingTests.test_33_public_lookup_hides_contact_email) ... ok
+test_34_reject_oversized_profile (__main__.BookingTests.test_34_reject_oversized_profile) ... ok
+test_35_cancel_preserves_history (__main__.BookingTests.test_35_cancel_preserves_history) ... ok
+test_36_qr_order_starts_unpaid (__main__.BookingTests.test_36_qr_order_starts_unpaid) ... ok
+test_37_customer_submit_is_not_paid (__main__.BookingTests.test_37_customer_submit_is_not_paid) ... ok
+test_38_payment_permissions (__main__.BookingTests.test_38_payment_permissions) ... ok
+test_39_admin_confirmation_idempotent (__main__.BookingTests.test_39_admin_confirmation_idempotent) ... ok
+test_40_cancel_paid_and_refund (__main__.BookingTests.test_40_cancel_paid_and_refund) ... ok
+test_41_cash_does_not_submit_transfer (__main__.BookingTests.test_41_cash_does_not_submit_transfer) ... ok
+test_42_online_retry_does_not_duplicate (__main__.BookingTests.test_42_online_retry_does_not_duplicate) ... ok
+test_43_cancel_before_transfer (__main__.BookingTests.test_43_cancel_before_transfer) ... ok
+test_44_cancel_during_reconciliation (__main__.BookingTests.test_44_cancel_during_reconciliation) ... ok
+test_45_password_requires_session (__main__.BookingTests.test_45_password_requires_session) ... ok
+test_46_password_length (__main__.BookingTests.test_46_password_length) ... ok
+test_47_password_wrong_current (__main__.BookingTests.test_47_password_wrong_current) ... ok
+test_48_password_same_as_current (__main__.BookingTests.test_48_password_same_as_current) ... ok
+test_49_password_revokes_other_sessions (__main__.BookingTests.test_49_password_revokes_other_sessions) ... ok
+test_50_lookup_invalid_types (__main__.BookingTests.test_50_lookup_invalid_types) ... ok
+test_51_oversized_booking_email (__main__.BookingTests.test_51_oversized_booking_email) ... ok
+test_52_cancel_returns_current_payment_state (__main__.BookingTests.test_52_cancel_returns_current_payment_state) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 9.056s
+
+OK

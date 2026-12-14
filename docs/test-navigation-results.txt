@@ -1,0 +1,6 @@
+PASS Loading clears after successful navigation
+PASS Loading clears after a page error
+PASS Old navigation cannot hide a newer loading screen
+PASS Customer and admin routes use the same loading lifecycle
+PASS Settings and local pages skip loading while data pages use it
+5 navigation checks passed

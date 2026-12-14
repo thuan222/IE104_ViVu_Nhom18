@@ -1,0 +1,17 @@
+data/
+__pycache__/
+*.pyc
+
+node_modules/
+*.db
+*.sqlite*
+*.log
+.env
+.env.*
+!.env.example
+.~lock.*
+~$*
+docs/qa/
+docs/slide-build/
+docs/Bao-cao-do-an-IE104-ViVu.docx
+public/assets/payment-mb-qr.png

@@ -1,0 +1,1 @@
+16 filter checks passed: operator names, accents, all 8 time ranges, boundaries and combined filters.

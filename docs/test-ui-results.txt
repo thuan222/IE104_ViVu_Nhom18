@@ -1,0 +1,24 @@
+KIỂM TRA GIAO DIỆN VIVU — 07/12/2026
+Môi trường: trình duyệt trong ứng dụng, máy chủ 127.0.0.1:8007, cơ sở dữ liệu QA riêng.
+Đạt: tìm 12 chuyến; lọc ViVu + 06:00–09:00 còn 2 chuyến; chuyển ngày; xóa bộ lọc.
+Đạt: đăng ký Nguyễn Minh An, chọn A01 chuyến 08:00 ngày 09/12/2026, VIVU10 giảm 370.000 còn 333.000đ, phương thức online, mã VVD71353D9.
+Đạt: rời thanh toán sang Điều khoản rồi quay lại vẫn giữ họ tên và phương thức thanh toán.
+Đạt: báo chuyển khoản chỉ thành Chờ xác nhận. Quản trị xác nhận thành Đã thanh toán; khách hủy thành Chờ hoàn tiền.
+Đạt: khứ hồi hai khách ngày 10–11/12/2026, An Bình Travel 14:30, A02/A03 và B02/B03, 1.120.000đ giảm tối đa 100.000đ còn 1.020.000đ. Thanh toán tại nhà xe. Mã VV06E3AE12.
+Đạt: đổi điện thoại hồ sơ; đơn cũ giữ liên hệ lúc đặt; đơn mới dùng hồ sơ hiện tại.
+Đạt: tìm vé không dấu, lọc Sắp đi và Đã hủy, cập nhật danh sách, tra cứu mã vé + số điện thoại.
+Đạt: thông báo hiển thị đúng vé sắp đi và trạng thái thanh toán.
+Đạt: ẩn/hiện mật khẩu; các trường đổi mật khẩu hiển thị đúng. Nghiệp vụ đổi mật khẩu được kiểm tra bằng API riêng.
+Đạt: lưu giao diện tối và thanh toán ưu tiên qua tải lại; đăng xuất và chuyển tài khoản; giữ avatar xe khách cũ và hình lớn ViVu.
+Đạt: quản trị 25 dòng/trang, 960 chuyến chia 39 trang, chuyển Trang sau; tìm ha noi sa pa trả 12 kết quả.
+Đạt: không tràn ngang tại 320/390 pixel trên trang chủ, tìm chuyến, vé, Cài đặt; quản trị tại 390 pixel.
+Không ghi nhận cảnh báo/lỗi JavaScript trong các thao tác kể trên.
+Giới hạn: không thực hiện chuyển tiền thật; không kiểm thử tải lớn, SMS/email hay toàn bộ trình duyệt. In vé được kiểm tra bằng vùng in và 3 kiểm thử mã, chưa xác nhận đầu ra trên máy in vật lý.
+
+08/12/2026: Updated loading minimum to 1400 ms and bus/road cycle to 1.1 s. Navigation tests passed, including reduced-motion bypass and stale-navigation isolation.
+
+08/12/2026: Minimum loading visibility increased to 2000 ms; all four navigation checks passed.
+
+08/12/2026 unified loading QA: search navigation ~2384 ms including rendering/fade; delayed admin response 3 s -> loader closed ~3353 ms, correct 25-row result restored. One loading dialog, including above an edit modal. Operator filtering, seat selection and admin tabs show no loader. Rapid Back twice returns Account with no busy state; no warning/error logs. Reduced-motion preference remains respected. Slow response exists only in docs/qa/loading-20261208, not in distribution or server.py.
+
+08/12/2026: Semantic SVG icons replace symbolic glyphs in Settings, mobile navigation, search fields and operator cards. Settings/login/account/help/policies show no loader; data routes retain the two-second minimum. Checked desktop and 390-pixel viewport: no missing icon paths or horizontal overflow; no warning/error logs.

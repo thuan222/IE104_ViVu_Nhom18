@@ -1,0 +1,4 @@
+PASS Print contains only the selected ticket
+PASS Passenger names remain escaped in print
+PASS Print region is cleared after printing
+3 print checks passed

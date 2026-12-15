@@ -9,7 +9,7 @@ HUONG DAN CHAY VIVU TREN MAY KHAC
 5. Neu cong 8000 bi chiem, mo terminal trong vivu va chay:
    py -3 server.py --port 8001 --open-browser
 
-KHONG gui rieng CHAY-WEB.bat. Can co server.py va thu muc public.
+KHONG gui rieng CHAY-WEB.bat. Can co server.py va hai thu muc backend, public trong thu muc goc.
 KHONG chay truc tiep file ben trong cua so xem ZIP.
 
 Tai khoan mau:

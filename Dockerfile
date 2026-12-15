@@ -10,7 +10,7 @@ RUN apt-get update \
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY server.py hosting.py ./
+COPY backend/ ./backend/
 COPY public/ ./public/
 
-CMD ["python", "hosting.py"]
+CMD ["python", "-m", "backend.hosting"]

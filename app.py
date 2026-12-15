@@ -6,8 +6,8 @@ from urllib.parse import quote
 
 from flask import Flask, Response, redirect, request
 
-import server
-from postgres_store import PostgresStore
+from backend import server
+from backend.postgres_store import PostgresStore
 
 
 on_vercel = os.environ.get("VERCEL") == "1"

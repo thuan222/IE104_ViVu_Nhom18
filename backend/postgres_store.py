@@ -8,7 +8,7 @@ import psycopg
 from psycopg.pq import TransactionStatus
 from psycopg.rows import dict_row
 
-import server
+from . import server
 
 
 class PostgresConnection:

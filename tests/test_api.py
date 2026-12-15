@@ -2,7 +2,7 @@
 import unittest, subprocess, sys, os, tempfile, time, json, urllib.request, urllib.error, concurrent.futures, sqlite3, socket
 from pathlib import Path
 from datetime import datetime,timedelta
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parent.parent
 class BookingTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
@@ -95,7 +95,7 @@ class BookingTests(unittest.TestCase):
    self.assertEqual(self.request('/me',token=logged['token'])[1]['user']['name'],name)
  def test_23_seed_restart_preserves_data(self):
   import importlib.util
-  spec=importlib.util.spec_from_file_location('vivu_seed_test',ROOT/'server.py');mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);mod.DB=self.db
+  spec=importlib.util.spec_from_file_location('vivu_seed_test',ROOT/'backend'/'server.py');mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);mod.DB=self.db
   with mod.connect() as c:
    before=c.execute('SELECT count(*) FROM trips').fetchone()[0]
    original=dict(c.execute('SELECT * FROM trips WHERE id=?',(self.trips[0]['id'],)).fetchone())

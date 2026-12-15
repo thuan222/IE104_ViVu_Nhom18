@@ -3,6 +3,7 @@ chcp 65001 >nul
 cd /d "%~dp0"
 title ViVu - Khoi dong website
 if not exist "server.py" goto missing_files
+if not exist "backend\server.py" goto missing_files
 if not exist "public\index.html" goto missing_files
 if not exist "public\app.js" goto missing_files
 if not exist "public\style.css" goto missing_files
@@ -47,7 +48,7 @@ goto done
 :missing_files
 echo [THIEU MA NGUON] Khong the chay chi bang file CHAY-WEB.bat.
 echo Hay giai nen TOAN BO goi ViVu, sau do mo file nay trong thu muc da giai nen.
-echo Can co server.py va thu muc public nam canh file CHAY-WEB.bat.
+echo Can co server.py va hai thu muc backend, public nam canh file CHAY-WEB.bat.
 echo Khong chay truc tiep file ben trong cua so xem ZIP.
 :done
 echo.

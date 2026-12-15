@@ -34,30 +34,34 @@ Bản cục bộ dùng thư viện chuẩn của Python và tự tạo cơ sở 
 | Khách hàng | `khach@vivu.vn` | `Khach@123` |
 | Quản trị viên | `admin@vivu.vn` | `Admin@123` |
 
-## Mã nguồn
+## Cấu trúc thư mục
 
-- [`public/`](public/) chứa giao diện HTML, CSS và JavaScript thuần.
-- [`server.py`](server.py) xử lý API đặt vé và chạy ứng dụng trên máy cá nhân.
-- [`app.py`](app.py) chạy API bằng Flask trên Vercel với PostgreSQL. [`hosting.py`](hosting.py) là điểm khởi động trên Railway với SQLite.
-- Nguồn ảnh địa danh được ghi trong [`docs/NGUON-ANH.txt`](docs/NGUON-ANH.txt).
+| Thư mục | Nội dung |
+| --- | --- |
+| [`public/`](public/) | Giao diện HTML, CSS, JavaScript và ảnh địa danh |
+| [`backend/`](backend/) | API đặt vé, lưu trữ dữ liệu và máy chủ Railway |
+| [`tests/`](tests/) | Kiểm thử API và JavaScript |
+| [`docs/`](docs/) | [Hướng dẫn gửi bản ZIP](docs/HUONG-DAN-GUI-BAN.txt), kết quả kiểm thử và [nguồn ảnh](docs/NGUON-ANH.txt) |
+
+[`server.py`](server.py) khởi động bản cục bộ. [`app.py`](app.py) là điểm khởi động của Flask trên Vercel.
 
 ## Kiểm thử
 
 Chạy bộ kiểm thử API từ thư mục gốc. Bộ kiểm thử tự khởi động máy chủ và dùng cơ sở dữ liệu tạm.
 
 ```bash
-python -X utf8 test_api.py
+python -X utf8 tests/test_api.py
 ```
 
 Cài thêm Node.js để chạy các kiểm thử JavaScript.
 
 ```bash
-node test_filters.cjs
-node test_preferences.cjs
-node test_navigation.cjs
-node test_booking_tools.cjs
-node test_print.cjs
-node test_loading.cjs
+node tests/test_filters.cjs
+node tests/test_preferences.cjs
+node tests/test_navigation.cjs
+node tests/test_booking_tools.cjs
+node tests/test_print.cjs
+node tests/test_loading.cjs
 ```
 
 ## Triển khai

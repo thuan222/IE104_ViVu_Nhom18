@@ -8,7 +8,7 @@ from urllib.parse import quote
 
 from whitenoise import WhiteNoise
 
-import server
+from . import server
 
 
 def database_path():

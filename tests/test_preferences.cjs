@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const script=fs.readFileSync(__dirname+'/public/preferences.js','utf8');let passed=0;
+const script=fs.readFileSync(__dirname+'/../public/preferences.js','utf8');let passed=0;
 function start({stored=null,dark=false,reduce=false,blocked=false}={}){let saved=stored;const listeners={},media={};const context={document:{documentElement:{dataset:{}},querySelector:()=>({content:''})},localStorage:{getItem(){if(blocked)throw Error('blocked');return saved},setItem(k,v){if(blocked)throw Error('blocked');saved=v}},matchMedia(query){return media[query]={matches:query.includes('color-scheme')?dark:reduce,addEventListener(event,cb){this.changed=cb}}},CustomEvent:class{constructor(type,args){this.type=type;this.detail=args.detail}},window:{addEventListener(type,cb){listeners[type]=cb},dispatchEvent(){}}};vm.runInNewContext(script,context);return {api:context.window.ViVuPreferences,root:context.document.documentElement.dataset,media,storage:()=>saved,event:()=>listeners.storage({key:'vivuPreferences'}),replace:v=>saved=v}}
 function check(name,fn){fn();passed++;console.log('PASS '+name)}
 check('Default follows a light device',()=>assert.equal(start().root.theme,'light'));

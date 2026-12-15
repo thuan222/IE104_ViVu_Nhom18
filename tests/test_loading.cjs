@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const code=fs.readFileSync(__dirname+'/public/loading.js','utf8');
+const code=fs.readFileSync(__dirname+'/../public/loading.js','utf8');
 function setup(){let now=0,id=0;const timers=new Map(),classes=new Set(),app={busy:false,setAttribute(){this.busy=true},removeAttribute(){this.busy=false}},el={hidden:true,open:false,shows:0,closes:0,classList:{add:v=>classes.add(v),remove:v=>classes.delete(v)},showModal(){this.open=true;this.shows++},close(){this.open=false;this.closes++},addEventListener(type,fn){this[type]=fn}};const c={window:{},document:{getElementById:x=>x==='routeLoader'?el:app},performance:{now:()=>now},setTimeout:(fn,delay=0)=>{timers.set(++id,{fn,at:now+delay});return id},clearTimeout:id=>timers.delete(id)};vm.createContext(c);vm.runInContext(code,c);const tick=ms=>{const target=now+ms;for(;;){const next=[...timers].filter(([,t])=>t.at<=target).sort((a,b)=>a[1].at-b[1].at)[0];if(!next)break;now=next[1].at;timers.delete(next[0]);next[1].fn()}now=target};return {c,api:c.window.ViVuLoading,el,app,classes,tick,get now(){return now}}}
 let count=0;function check(name,fn){fn();console.log('PASS '+name);count++}
 check('Static pages open without loading',()=>{const t=setup(),r=t.api.beginRoute(false);assert(t.el.hidden);t.api.end(r);t.tick(3000);assert.equal(t.el.shows,0)});
@@ -19,6 +19,6 @@ check('Escape cannot dismiss pending work',()=>{const t=setup();t.api.beginRoute
 check('Loading starts no timers that execute data processing',()=>{const t=setup();let work=0;const r=t.api.beginRoute();work++;t.api.end(r);assert.equal(work,1);assert.equal(t.now,0)});
 console.log(count+' loading checks passed');
 
-(async()=>{const raw=fs.readFileSync(__dirname+'/public/app.js','utf8');const request=raw.slice(raw.indexOf('async function requestApi('),raw.indexOf('function toast('));
+(async()=>{const raw=fs.readFileSync(__dirname+'/../public/app.js','utf8');const request=raw.slice(raw.indexOf('async function requestApi('),raw.indexOf('function toast('));
 for(const failure of [false,true]){const t=setup();let finish,startedAt;t.c.ViVuLoading=t.api;t.c.AbortController=AbortController;t.c.state={token:''};t.c.saveSessionToken=()=>{};t.c.updateAccount=()=>{};t.c.fetch=()=>{startedAt=t.now;return new Promise(r=>finish=r)};vm.runInContext(request,t.c);const promise=t.c.requestApi('/test','GET');assert.equal(startedAt,0);t.tick(160);assert(!t.el.hidden);finish({ok:!failure,status:failure?400:200,json:async()=>failure?{error:'Dữ liệu không hợp lệ'}:{ok:true}});let result;try{result=await promise}catch(e){assert(failure);assert.equal(e.message,'Dữ liệu không hợp lệ')}if(!failure)assert.equal(result.ok,true);assert.equal(t.now,160);assert(!t.el.hidden);t.tick(2180);assert(t.el.hidden);console.log('PASS API '+(failure?'errors':'responses')+' settle immediately while visual loading completes safely');count++}
 console.log(count+' total loading checks passed');})().catch(e=>{console.error(e);process.exitCode=1});

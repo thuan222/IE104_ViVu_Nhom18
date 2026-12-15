@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const {filterTrips} = require('./public/trip-filters.js');
+const {filterTrips} = require('../public/trip-filters.js');
 const trip = (id,operator,clock) => ({id,operator,departure:'2026-11-11T'+clock});
 const trips=[trip(1,'ViVu Express','00:00'),trip(2,'An Bình Travel','05:59'),trip(3,'ViVu Express','06:00'),trip(4,'ViVu Express','08:59'),trip(5,'Miền Xanh','09:00'),trip(6,'Hành Trình Việt','12:00'),trip(7,'Sao Việt Travel','15:00'),trip(8,'Đông Đô','18:00'),trip(9,'ViVu Express','21:00'),trip(10,'ViVu Express','23:59')];
 const ids=rows=>rows.map(x=>x.id);

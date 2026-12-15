@@ -1,5 +1,5 @@
 'use strict';
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');let saved=null;const ctx={window:{},localStorage:{getItem:()=>saved,setItem:(k,v)=>saved=v}};vm.runInNewContext(fs.readFileSync(__dirname+'/public/booking-tools.js','utf8'),ctx);const t=ctx.window.ViVuBookingTools;let count=0;function check(name,fn){fn();count++;console.log('PASS '+name)}
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');let saved=null;const ctx={window:{},localStorage:{getItem:()=>saved,setItem:(k,v)=>saved=v}};vm.runInNewContext(fs.readFileSync(__dirname+'/../public/booking-tools.js','utf8'),ctx);const t=ctx.window.ViVuBookingTools;let count=0;function check(name,fn){fn();count++;console.log('PASS '+name)}
 check('Accent insensitive search',()=>assert.equal(t.normalize('Đà Nẵng'),'da nang'));
 check('Next day crosses month',()=>assert.equal(t.dayShift('2026-12-31',1),'2027-01-01'));
 check('Previous day crosses year',()=>assert.equal(t.dayShift('2027-01-01',-1),'2026-12-31'));

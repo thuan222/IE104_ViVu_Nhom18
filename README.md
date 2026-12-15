@@ -1,67 +1,68 @@
-# IE104_ViVu_Nhom18
+# ViVu – Đặt vé xe liên tỉnh
 
-## [Mở ViVu trên Vercel để đặt vé thử](https://vivu-ie104-nhom18.vercel.app/)
+ViVu là website mô phỏng đặt vé xe khách liên tỉnh của **Nhóm 18, môn IE104**. Người dùng có thể tìm chuyến, chọn ghế, nhận mã vé và quản lý lịch trình. Tuyến, chuyến và giá vé là dữ liệu minh họa. Các bước thanh toán và hoàn tiền đều được mô phỏng.
 
-### Cách đặt vé thử
+[**Dùng thử ViVu trên Vercel**](https://vivu-ie104-nhom18.vercel.app/)
 
-1. Chọn **Đăng nhập → Đăng ký ngay**, nhập họ tên, số điện thoại, email và mật khẩu, rồi bấm **Tạo tài khoản**.
-2. Chọn điểm đi, điểm đến, ngày khởi hành và số khách. Bấm **Tìm chuyến xe**, rồi bấm **Chọn chuyến**.
-3. Chọn ghế còn trống và điểm đón, sau đó bấm **Thông tin hành khách**.
-4. Kiểm tra thông tin, chọn **Thanh toán tại nhà xe** cho vé thử, tích ô đồng ý điều khoản và bấm **Xác nhận đặt vé**. Mã vé sẽ hiện ở màn hình **Đặt vé thành công!**
+## Đặt vé thử
 
-ViVu là đồ án mô phỏng đặt vé xe liên tỉnh. Tuyến, chuyến và thanh toán dùng dữ liệu minh họa.
+1. Mở **Đăng nhập → Đăng ký ngay** để tạo tài khoản.
+2. Chọn tuyến, ngày đi và số hành khách rồi bấm **Tìm chuyến xe**. Bạn có thể thử tuyến **TP. Hồ Chí Minh → Đà Lạt**.
+3. Bấm **Chọn chuyến**, chọn ghế và điểm đón, rồi mở **Thông tin hành khách**. Với vé khứ hồi, chọn chuyến và ghế cho cả hai chiều.
+4. Kiểm tra thông tin, chọn **Thanh toán tại nhà xe**, tích ô đồng ý điều khoản và bấm **Xác nhận đặt vé**. Mã vé hiển thị trên màn hình **Đặt vé thành công!**.
 
-## Khởi động
-Clone hoặc tải mã nguồn từ GitHub, sau đó mở CHAY-WEB.bat ở thư mục gốc. Máy cần Python 3.10 trở lên. Truy cập http://localhost:8000 và giữ cửa sổ máy chủ đang chạy.
-Có thể chạy: python -X utf8 server.py --open-browser
-Nếu cổng 8000 bận: python -X utf8 server.py --port 8001 --open-browser
-Website không cần Node.js hoặc thư viện Python bổ sung để chạy.
+## Chức năng chính
 
-## Tài khoản khởi tạo khi chạy cục bộ
-- Quản trị: admin@vivu.vn / Admin@123
-- Khách hàng: khach@vivu.vn / Khach@123
-Khách có thể đăng ký tài khoản riêng. Đổi mật khẩu tại Tài khoản hoặc Cài đặt > Bảo mật tài khoản. Thông tin mẫu không được hiển thị trên giao diện đăng nhập.
+- **Tìm chuyến và đặt vé** — Chọn một chiều hoặc khứ hồi cho 1–6 hành khách, lọc theo nhà xe và giờ khởi hành, sau đó chọn ghế trên sơ đồ xe.
+- **Quản lý vé** — Xem lại vé trong **Vé & lịch trình**, tra cứu theo mã, in từng vé và hủy vé trước giờ khởi hành ít nhất 2 giờ.
+- **Quản trị** — Thêm hoặc ẩn chuyến, chỉnh giá, ghi nhận thanh toán và hoàn tiền mô phỏng, xuất danh sách đơn đặt vé ra CSV.
 
-## Chức năng
-- Một chiều/khứ hồi, 1–6 hành khách, tự chọn đủ ghế cho mỗi chiều.
-- 26 địa điểm, 40 cặp tuyến hai chiều, 12 chuyến mỗi tuyến mỗi ngày, lịch 91 ngày tính từ ngày khởi động.
-- Tìm nhà xe không dấu, 8 khoảng giờ, sắp xếp, đổi ngày, xóa bộ lọc, lưu 5 tuyến tìm gần đây.
-- Thanh toán online mô phỏng hoặc tại nhà xe. Mã VIVU10 giảm 10%, tối đa 100.000đ.
-- Khách gửi xác nhận mô phỏng và quản trị ghi nhận thanh toán trong hệ thống.
-- Tìm vé theo mã/điểm đến/nhà xe; lọc Sắp đi, Đã đi, Đã hủy; tra cứu, in riêng từng vé và hủy trước giờ đi ít nhất 2 giờ.
-- Quản trị tìm kiếm, phân trang 25 dòng, thêm/ẩn chuyến, sửa giá, xác nhận thanh toán, hoàn tiền, xuất CSV.
-- Giao diện sáng/tối/theo thiết bị, thanh toán ưu tiên, xe khách chạy khi chuyển trang, tùy chọn giảm chuyển động.
-- Giữ avatar xe khách cũ; hình lớn ViVu trên trang chủ; 26 ảnh chụp địa danh được lưu trong mã nguồn.
-- Điều khoản đặt vé, hủy vé và quyền riêng tư có trang riêng.
+## Chạy trên máy
 
-## Dữ liệu
-SQLite nằm tại data/vivu.db. Gói gửi bạn bè không chứa cơ sở dữ liệu cá nhân; dữ liệu được khởi tạo khi chạy lần đầu. Không ghi đè hoặc xóa data khi cập nhật trên máy đang dùng.
+Cần **Python 3.10 trở lên**. Clone repo hoặc tải ZIP từ GitHub và giải nén toàn bộ. Trên Windows, mở [CHAY-WEB.bat](CHAY-WEB.bat). Bạn cũng có thể chạy lệnh sau từ thư mục gốc của repo.
+
+```bash
+python -X utf8 server.py --open-browser
+```
+
+Mở [http://localhost:8000](http://localhost:8000) và giữ cửa sổ máy chủ chạy. Nếu cổng 8000 đang được dùng, thêm `--port 8001` rồi mở `http://localhost:8001`. Trên máy dùng lệnh `python3`, thay `python` bằng `python3`.
+
+Bản cục bộ dùng thư viện chuẩn của Python và tự tạo cơ sở dữ liệu SQLite tại `data/vivu.db`. Giữ thư mục `data/` khi cập nhật mã nguồn để giữ lại tài khoản và vé đã lưu.
+
+| Vai trò | Email mẫu khi chạy cục bộ | Mật khẩu mẫu |
+| --- | --- | --- |
+| Khách hàng | `khach@vivu.vn` | `Khach@123` |
+| Quản trị viên | `admin@vivu.vn` | `Admin@123` |
+
+## Mã nguồn
+
+- [`public/`](public/) chứa giao diện HTML, CSS và JavaScript thuần.
+- [`server.py`](server.py) xử lý API đặt vé và chạy ứng dụng trên máy cá nhân.
+- [`app.py`](app.py) chạy API bằng Flask trên Vercel với PostgreSQL. [`hosting.py`](hosting.py) là điểm khởi động trên Railway với SQLite.
+- Nguồn ảnh địa danh được ghi trong [`docs/NGUON-ANH.txt`](docs/NGUON-ANH.txt).
 
 ## Kiểm thử
-python -X utf8 test_api.py : 52 kiểm thử API
-node test_filters.cjs : 16
-node test_preferences.cjs : 17
-node test_navigation.cjs : 5
-node test_booking_tools.cjs : 18
-node test_print.cjs : 3
-Tổng cộng 127 kiểm thử tự động. Kết quả và kiểm tra trình duyệt ở docs/test-*.txt. Node.js chỉ cần khi chạy các kiểm thử JavaScript.
 
-## Báo cáo
-Báo cáo Word gốc nằm trong gói nộp của nhóm. Nguồn ảnh được ghi trong docs/NGUON-ANH.txt.
+Chạy bộ kiểm thử API từ thư mục gốc. Bộ kiểm thử tự khởi động máy chủ và dùng cơ sở dữ liệu tạm.
 
-## Mã nguồn và chia sẻ
-GitHub lưu mã nguồn; ứng dụng Python cần máy chủ hỗ trợ Python để chạy qua Internet. Khi gửi bạn bè, gửi cả gói ZIP, giải nén toàn bộ rồi mở CHAY-WEB.bat.
+```bash
+python -X utf8 test_api.py
+```
 
-Kiểm tra trạng thái chờ: node test_loading.cjs (16 tình huống, không làm chậm phản hồi dữ liệu).
+Cài thêm Node.js để chạy các kiểm thử JavaScript.
 
-## Triển khai Railway
+```bash
+node test_filters.cjs
+node test_preferences.cjs
+node test_navigation.cjs
+node test_booking_tools.cjs
+node test_print.cjs
+node test_loading.cjs
+```
 
-Tạo một dịch vụ từ nhánh `main` của repo, gắn một Volume tại `/data`, rồi tạo tên miền HTTPS trong **Settings → Networking**. Railway chạy `hosting.py` theo Dockerfile và dùng `/api/meta` để kiểm tra dịch vụ sẵn sàng. SQLite được tạo trên Volume đã gắn để lưu vé qua các lần triển khai.
+## Triển khai
 
-Người dùng đăng ký tài khoản trên web. Bản hosting tắt hai tài khoản mẫu. Nếu cần trang quản trị, đặt `VIVU_ADMIN_EMAIL` và `VIVU_ADMIN_PASSWORD` (ít nhất 16 ký tự) trong biến bí mật của dịch vụ trước khi khởi động. Lần khởi động đầu tiên tạo tài khoản với địa chỉ đó. Các lần khởi động sau giữ nguyên mật khẩu đã đặt. Sau khi tài khoản được tạo, có thể gỡ hai biến khỏi hosting.
+- **Vercel** dùng cấu hình Flask trong [`vercel.json`](vercel.json). Kết nối PostgreSQL (ví dụ Neon) qua biến môi trường `DATABASE_URL` hoặc `POSTGRES_URL`.
+- **Railway** dùng [`Dockerfile`](Dockerfile) và [`railway.toml`](railway.toml). Gắn volume tại `/data` để lưu SQLite qua các lần triển khai.
 
-## Triển khai Vercel
-
-Import repo và chọn **Flask** trong Vercel. Trong **Storage**, kết nối một cơ sở dữ liệu **Neon Postgres** cho môi trường **Production**. Chọn vùng Singapore nếu có. Bản deploy đọc `DATABASE_URL` hoặc `POSTGRES_URL` do tích hợp cung cấp. Nếu kết nối sau lần deploy đầu tiên, hãy triển khai lại để nạp biến môi trường.
-
-Mở `/api/meta` để kiểm tra kết nối và khởi tạo lịch chuyến. Người dùng đăng ký và đặt vé mô phỏng qua tên miền `vercel.app`. Bản Vercel dùng PostgreSQL, tắt các tài khoản mẫu và hỗ trợ tạo quản trị viên bằng hai biến bí mật như trên.
+Sau khi triển khai, mở `/api/meta` để kiểm tra API. Trên bản triển khai, khách tự đăng ký tài khoản. Để khởi tạo quản trị viên, đặt hai biến môi trường `VIVU_ADMIN_EMAIL` và `VIVU_ADMIN_PASSWORD` trước khi khởi động. Mật khẩu phải dài ít nhất 16 ký tự.
